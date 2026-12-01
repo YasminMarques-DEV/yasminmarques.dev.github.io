@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orçamento & Planos — Cut by Dezy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050508;
+      --surface: #0d0d14;
+      --surface-hover: #14141f;
+      --border: #1e1e2e;
+      --text: #f4f4f6;
+      --muted: #9898ab;
+      --purple: #7c2ae8;
+      --purple-glow: rgba(124, 42, 232, 0.28);
+      --purple-light: #a86bff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navegação */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 5, 8, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-mini {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mini span {
+      color: var(--purple-light);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-back {
+      background: var(--surface);
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      padding: 0.48rem 1rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: all 0.2s !important;
+    }
+
+    .nav-back:hover {
+      border-color: var(--purple);
+      background: var(--surface-hover);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header da página de preços */
+    .pricing-hero {
+      padding: 4rem 0 2.5rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 20%, rgba(124, 42, 232, 0.16), transparent 60%);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--purple-light);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.18;
+      max-width: 720px;
+      margin: 0 auto 0.9rem;
+    }
+
+    .pricing-hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* Alternância de visualização */
+    .mode-switch-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0 0;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem;
+      border-radius: 10px;
+      gap: 0.35rem;
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 0.55rem 1.15rem;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active,
+    .mode-btn:hover {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    section {
+      padding: 3rem 0 4rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Grade estilo planos/assinatura */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--purple);
+    }
+
+    .plan-card.featured {
+      border-color: var(--purple);
+      box-shadow: 0 0 32px var(--purple-glow);
+      background: linear-gradient(180deg, rgba(124, 42, 232, 0.09) 0%, var(--surface) 45%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(124, 42, 232, 0.2);
+      color: var(--purple-light);
+      border: 1px solid rgba(168, 107, 255, 0.35);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+      width: fit-content;
+    }
+
+    .plan-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .plan-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .price-box {
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .price-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .price-note {
+      font-size: 0.8rem;
+      color: var(--purple-light);
+      margin-top: 0.3rem;
+      display: block;
+    }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .features li {
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .features li::before {
+      content: "✓";
+      color: var(--purple-light);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .btn-plan {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 0.82rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.2s;
+      background: var(--surface-hover);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-plan:hover {
+      border-color: var(--purple);
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .plan-card.featured .btn-plan {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+
+    .plan-card.featured .btn-plan:hover {
+      background: #6a1ed1;
+      box-shadow: 0 0 22px var(--purple-glow);
+    }
+
+    /* Bloco de observações transparentes */
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      margin-top: 2.5rem;
+    }
+
+    .info-box h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+
+    .info-box ul {
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 0.85rem;
+      }
+      .nav-links a:not(.nav-back) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="brand-mini">CUT BY <span>DEZY</span></a>
+      <div class="nav-links">
+        <a href="index.html#videos">Vídeos</a>
+        <a href="index.html#design">Design</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html" class="nav-back">← Voltar ao Portfólio</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pricing-hero">
+    <div class="container">
+      <span class="tag">Planos & Orçamentos</span>
+      <h1>Pacotes claros de edição para YouTube, Reels e Shorts.</h1>
+      <p>Valores pensados para criadores, canais de nicho e marcas que querem consistência visual com preço acessível para quem está começando ou escalando.</p>
+
+      <div class="mode-switch-wrap">
+        <div class="mode-switch">
+          <button class="mode-btn active" onclick="switchCategory('all', this)">Todos os Formatos</button>
+          <button class="mode-btn" onclick="switchCategory('vertical', this)">Reels / Shorts (9:16)</button>
+          <button class="mode-btn" onclick="switchCategory('youtube', this)">YouTube (16:9)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- SEÇÃO VERTICAL: REELS / SHORTS / TIKTOK -->
+    <section id="sec-vertical">
+      <h2 class="section-title">Cortes Verticais — Reels, Shorts & TikTok (9:16)</h2>
+      <p class="section-sub">Base de referência: <strong>3 vídeos por R$ 250</strong> para dinamizar seu feed ou canal de cortes.</p>
+
+      <div class="plans-grid">
+        <!-- Pacote 3 Verticais (Base solicitada) -->
+        <article class="plan-card featured">
+          <div>
+            <span class="badge">Pacote Base • 3 Vídeos</span>
+            <h3 class="plan-name">Pack Vertical Essencial</h3>
+            <p class="plan-desc">Ideal para testar frequência de postagem com cortes dinâmicos.</p>
+            <div class="price-box">
+              <span class="price-label">Pacote com 3 vídeos</span>
+              <div class="price-value">R$ 250</div>
+              <span class="price-note">~R$ 83,33 por vídeo vertical</span>
+            </div>
+            <ul class="features">
+              <li>3 vídeos editados em formato vertical (9:16)</li>
+              <li>Gancho rápido nos primeiros segundos</li>
+              <li>Cortes secos, ritmo de retenção e trilha/SFX</li>
+              <li>Legendas ou elementos visuais conforme o estilo do vídeo</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/19993293699?text=Ol%C3%A1%20Dezy!%20Tenho%20interesse%20no%20Pack%20Vertical%20Essencial%20(3%20v%C3%ADdeos%20por%20R%24%20250)." target="_blank" class="btn-plan">Solicitar Pack Vertical</a>
+        </article>
+
+        <!-- Avulso Vertical -->
+        <article class="plan-card">
+          <div>
+            <span class="badge">Avulso</span>
+            <h3 class="plan-name">Corte Vertical Unitário</h3>
+            <p class="plan-desc">Para um clipe específico, chamada ou peça pontual.</p>
+            <div class="price-box">
+              <span class="price-label">Por vídeo</span>
+              <div class="price-value">R$ 95</div>
+              <span class="price-note">Entrega em formato 9:16</span>
+            </div>
+            <ul class="features">
+              <li>1 vídeo curto editado para Shorts, Reels ou TikTok</li>
+              <li>Edição com ritmo e atenção ao tempo de retenção</li>
+              <li>Ajuste de enquadramento e dinâmica visual</li>
+              <li>1 rodada de ajustes simples</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/19993293699?text=Ol%C3%A1%20Dezy!%20Quero%20or%C3%A7ar%20um%20Corte%20Vertical%20Unit%C3%A1rio%20(R%24%2095)." target="_blank" class="btn-plan">Pedir Corte Avulso</a>
+        </article>
+
+        <!-- Pacote Mensal / Recorrente Vertical -->
+        <article class="plan-card">
+          <div>
+            <span class="badge">Recorrência • 12 Vídeos</span>
+            <h3 class="plan-name">Fluxo Mensal de Cortes</h3>
+            <p class="plan-desc">Para quem quer publicar cerca de 3 vídeos por semana no mês.</p>
+            <div class="price-box">
+              <span class="price-label">Pacote mensal (12 vídeos)</span>
+              <div class="price-value">R$ 890</div>
+              <span class="price-note">Economia em relação a packs avulsos</span>
+            </div>
+            <ul class="features">
+              <li>12 vídeos verticais editados durante o mês</li>
+              <li>Padrão visual consistente para o seu perfil</li>
+              <li>Prioridade de organização no fluxo de entregas</li>
+              <li>Ideal para criadores, lives e marcas</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/19993293699?text=Ol%C3%A1%20Dezy!%20Tenho%20interesse%20no%20Fluxo%20Mensal%20de%20Cortes%20(12%20v%C3%ADdeos%20por%20R%24%20890)." target="_blank" class="btn-plan">Quero o Fluxo Mensal</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEÇÃO YOUTUBE: 16:9 -->
+    <section id="sec-youtube" style="padding-top: 1rem;">
+      <h2 class="section-title">Vídeos para YouTube (16:9)</h2>
+      <p class="section-sub">Média de mercado para editora iniciante com portfólio: a partir de <strong>R$ 170 por vídeo editado</strong>.</p>
+
+      <div class="plans-grid">
+        <!-- Vídeo YouTube Avulso -->
+        <article class="plan-card">
+          <div>
+            <span class="badge">Avulso • 16:9</span>
+            <h3 class="plan-name">Vídeo YouTube Padrão</h3>
+            <p class="plan-desc">Reviews, comparativos, vlogs, gameplays ou cobertura de eventos.</p>
+            <div class="price-box">
+              <span class="price-label">A partir de</span>
+              <div class="price-value">R$ 170</div>
+              <span class="price-note">Por vídeo finalizado (até ~10–12 min editados)</span>
+            </div>
+            <ul class="features">
+              <li>Cortes limpos, ritmo e estrutura narrativa</li>
+              <li>Inserts de tela, textos de apoio e transições</li>
+              <li>Tratamento de cor e equilíbrio de áudio</li>
+              <li>Até 2 rodadas de revisão</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/19993293699?text=Ol%C3%A1%20Dezy!%20Quero%20or%C3%A7ar%20um%20V%C3%ADdeo%20YouTube%20Padr%C3%A3o%20(a%20partir%20de%20R%24%20170)." target="_blank" class="btn-plan">Solicitar Vídeo YouTube</a>
+        </article>
+
+        <!-- Combo Criador (YouTube + Shorts) -->
+        <article class="plan-card featured">
+          <div>
+            <span class="badge">Mais Escolhido • Combo</span>
+            <h3 class="plan-name">Combo Criador (1 YT + 3 Shorts)</h3>
+            <p class="plan-desc">Um vídeo longo para o YouTube e 3 cortes verticais para divulgação.</p>
+            <div class="price-box">
+              <span class="price-label">Pacote combinado</span>
+              <div class="price-value">R$ 390</div>
+              <span class="price-note">1 vídeo 16:9 + 3 cortes 9:16</span>
+            </div>
+            <ul class="features">
+              <li>1 vídeo completo para YouTube (base R$ 170)</li>
+              <li>3 cortes verticais derivados ou temáticos (base R$ 250)</li>
+              <li>Identidade visual alinhada entre formato longo e curto</li>
+              <li>Pronto para divulgar o vídeo principal nas redes</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/19993293699?text=Ol%C3%A1%20Dezy!%20Quero%20fechar%20o%20Combo%20Criador%20(1%20v%C3%ADdeo%20YT%20+%203%20Shorts%20por%20R%24%20390)." target="_blank" class="btn-plan">Escolher Combo Criador</a>
+        </article>
+
+        <!-- Pacote Mensal YouTube -->
+        <article class="plan-card">
+          <div>
+            <span class="badge">Mensal • 4 Vídeos</span>
+            <h3 class="plan-name">Canal Ativo (4 Vídeos/Mês)</h3>
+            <p class="plan-desc">Ideal para manter 1 vídeo por semana no YouTube com consistência.</p>
+            <div class="price-box">
+              <span class="price-label">Plano mensal (4 vídeos)</span>
+              <div class="price-value">R$ 620</div>
+              <span class="price-note">Média de R$ 155 por vídeo no plano</span>
+            </div>
+            <ul class="features">
+              <li>4 vídeos horizontais (16:9) editados no mês</li>
+              <li>Acompanhamento do estilo do seu canal</li>
+              <li>Ajustes de ritmo, áudio e cor em todos os episódios</li>
+              <li>Condição especial para recorrência mensal</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/19993293699?text=Ol%C3%A1%20Dezy!%20Tenho%20interesse%20no%20plano%20Canal%20Ativo%20(4%20v%C3%ADdeos%20YouTube%20por%20R%24%20620)." target="_blank" class="btn-plan">Falar sobre Plano Mensal</a>
+        </article>
+      </div>
+
+      <div class="info-box">
+        <h3>Como funciona o orçamento final</h3>
+        <ul>
+          <li><strong>Duração do material bruto e do vídeo final:</strong> vídeos muito longos, com múltiplos ângulos ou muitas horas de gravação bruta podem ter ajuste de valor combinado antes de iniciar.</li>
+          <li><strong>Motion graphics pesados ou animações 3D/especiais:</strong> peças com animações complexas (como chamadas elaboradas de eventos ou motion sob medida) são orçadas conforme o escopo.</li>
+          <li><strong>Thumbnails e artes avulsas:</strong> podem ser adicionadas ao pacote caso você queira fechar edição + capa no mesmo lugar.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Cut by Dezy — Yasmin Marques • <a href="index.html" style="color: var(--purple-light); text-decoration: none;">Voltar para o portfólio</a></p>
+  </footer>
+
+  <script>
+    function switchCategory(cat, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const secVertical = document.getElementById('sec-vertical');
+      const secYoutube = document.getElementById('sec-youtube');
+
+      if (cat === 'all') {
+        secVertical.classList.remove('hidden');
+        secYoutube.classList.remove('hidden');
+      } else if (cat === 'vertical') {
+        secVertical.classList.remove('hidden');
+        secYoutube.classList.add('hidden');
+      } else if (cat === 'youtube') {
+        secVertical.classList.add('hidden');
+        secYoutube.classList.remove('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
