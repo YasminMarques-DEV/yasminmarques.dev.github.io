@@ -397,4 +397,388 @@
     .design-thumb img {
       width: 100%;
       height: 100%;
-      object
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .design-card:hover .design-thumb img {
+      transform: scale(1.04);
+    }
+
+    /* Sobre / Credibilidade */
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.25rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-box p {
+      color: var(--muted);
+      margin-top: 0.75rem;
+      font-size: 0.96rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-pill {
+      background: #13131f;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Contato */
+    .contact-box {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin: 0.75rem 0 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Lightbox para ampliar artes de Design Gráfico */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 8, 0.92);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+      .about-box {
+        grid-template-columns: 1fr;
+      }
+      .grid-reels {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegação -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand-mini">CUT BY <span>DEZY</span></a>
+      <div class="nav-links">
+        <a href="#videos">Edição de Vídeo</a>
+        <a href="#design">Design Gráfico</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato" class="nav-cta">Orçamento</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero com a Logo -->
+  <header class="hero">
+    <div class="container">
+      <!-- Substitua logo.png pelo nome exato do arquivo da sua logo no GitHub -->
+      <img src="logo.png" alt="Cut by Dezy" class="hero-logo" />
+      <span class="hero-role">Yasmin Marques • Video Editor & Graphic Designer</span>
+      <h1>Edição estratégica para YouTube, Reels e identidade visual de impacto.</h1>
+      <p>Ritmo, retenção e acabamento limpo para criadores de conteúdo, streamers e marcas que buscam presença profissional.</p>
+      <div class="hero-actions">
+        <a href="#videos" class="btn-primary">Ver Vídeos Editados</a>
+        <a href="#design" class="btn-secondary">Portfólio de Design</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Seção de Edição de Vídeo (16:9 e 9:16) -->
+    <section id="videos">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Edição de Vídeo</span>
+          <h2>Projetos em Destaque</h2>
+          <p class="section-desc">Alterne entre vídeos horizontais (YouTube) e verticais (Reels, Shorts e TikTok).</p>
+        </div>
+
+        <div class="filter-tabs">
+          <button class="tab-btn active" onclick="filterVideos('all', this)">Todos</button>
+          <button class="tab-btn" onclick="filterVideos('yt', this)">YouTube (16:9)</button>
+          <button class="tab-btn" onclick="filterVideos('reels', this)">Reels / Shorts (9:16)</button>
+        </div>
+      </div>
+
+      <!-- Bloco YouTube 16:9 -->
+      <div id="block-yt">
+        <div class="subsection-title">YouTube & Vídeos Longos (16:9)</div>
+        <div class="grid-yt">
+          <!-- Vídeo YouTube 1 -->
+          <article class="video-card">
+            <div class="aspect-16-9">
+              <iframe src="https://www.youtube.com/embed/3BZfYQtmwt8" title="Review de Console Portátil" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">YouTube • Hardware & Tech</div>
+              <h3>Review de Console Portátil</h3>
+              <p>Análise detalhada de hardware com cortes ágeis, inserts informativos e ritmo fluido.</p>
+            </div>
+          </article>
+
+          <!-- Vídeo YouTube 2 -->
+          <article class="video-card">
+            <div class="aspect-16-9">
+              <iframe src="https://www.youtube.com/embed/06bYZvZmO60" title="Comparativo entre Portáteis" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">YouTube • Comparativo</div>
+              <h3>Comparativo entre Portáteis</h3>
+              <p>Confronto técnico lado a lado com transições limpas e leitura objetiva.</p>
+            </div>
+          </article>
+
+          <!-- Vídeo YouTube 3 -->
+          <article class="video-card">
+            <div class="aspect-16-9">
+              <iframe src="https://www.youtube.com/embed/SuIvFU9-amw" title="Cobertura da Feira C3 Expo" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">YouTube • Eventos</div>
+              <h3>Cobertura da Feira C3 Expo</h3>
+              <p>Registro de evento com montagem dinâmica, atmosfera de feira e narrativa envolvente.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Bloco Reels / Shorts 9:16 -->
+      <div id="block-reels">
+        <div class="subsection-title">Reels, Shorts & TikTok (9:16)</div>
+        <div class="grid-reels">
+          <!-- Reel / Short 1 -->
+          <article class="video-card">
+            <div class="aspect-9-16">
+              <iframe src="https://www.youtube.com/embed/XyPypeFXeWk" title="Motion Graphics de Luta — Chamada de Evento" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">Motion Graphics • Chamada</div>
+              <h3>Evento de Luta</h3>
+              <p>Animações de impacto e tipografia cinética para divulgar o combate.</p>
+            </div>
+          </article>
+
+          <!-- Reel / Short 2 -->
+          <article class="video-card">
+            <div class="aspect-9-16">
+              <iframe src="https://www.youtube.com/embed/I_7LyrzOAdk" title="Motion Graphics de Luta — Destaque de Card" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">Motion Graphics • Card</div>
+              <h3>Destaques do Confronto</h3>
+              <p>Composição vertical com efeitos de energia e ritmo acelerado para redes sociais.</p>
+            </div>
+          </article>
+
+          <!-- Reel / Short 3 -->
+          <article class="video-card">
+            <div class="aspect-9-16">
+              <iframe src="https://www.youtube.com/embed/Y4USdvHtrAg" title="Motion Graphics de Luta — Teaser Promocional" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">Motion Graphics • Teaser</div>
+              <h3>Aquecimento Oficial</h3>
+              <p>Sequência visual vibrante pensada para gerar expectativa no público.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Design Gráfico -->
+    <section id="design">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Design Gráfico</span>
+          <h2>Identidade Visual, Thumbnails & Social Media</h2>
+          <p class="section-desc">Clique em qualquer arte para visualizar em tamanho ampliado.</p>
+        </div>
+      </div>
+
+      <div class="grid-design">
+        <!-- Arte 1: suba suas imagens na pasta do GitHub e troque o src -->
+        <article class="design-card" onclick="openLightbox('logo.png')">
+          <div class="design-thumb">
+            <img src="logo.png" alt="Identidade Visual Cut by Dezy" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">Identidade Visual</div>
+            <h3>Branding — Cut by Dezy</h3>
+            <p>Desenvolvimento de logotipo, paleta e direção visual.</p>
+          </div>
+        </article>
+
+        <!-- Arte 2 -->
+        <article class="design-card" onclick="openLightbox('thumb1.jpg')">
+          <div class="design-thumb">
+            <img src="https://placehold.co/800x500/12121c/7c2ae8?text=Sua+Thumbnail+01" alt="Thumbnail YouTube" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">Thumbnail YouTube</div>
+            <h3>Capa de Alto CTR</h3>
+            <p>Composição, recorte, iluminação e hierarquia de leitura.</p>
+          </div>
+        </article>
+
+        <!-- Arte 3 -->
+        <article class="design-card" onclick="openLightbox('post1.jpg')">
+          <div class="design-thumb">
+            <img src="https://placehold.co/800x500/12121c/7c2ae8?text=Social+Media+02" alt="Social Media Design" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">Social Media</div>
+            <h3>Peças para Instagram & Marcas</h3>
+            <p>Design limpo e alinhado ao posicionamento do cliente.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section id="sobre">
+      <div class="about-box">
+        <div>
+          <span class="section-tag">Sobre mim</span>
+          <h2>Yasmin Marques (Dezy)</h2>
+          <p>Editora de vídeo e designer gráfica focada em transformar gravações brutas e ideias em conteúdo profissional, direto e visualmente consistente. Trabalho tanto com formatos longos para YouTube quanto com cortes verticais de alta retenção para Reels, TikTok e Shorts, além de identidade visual e peças gráficas.</p>
+        </div>
+        <div class="skills-list">
+          <span class="skill-pill">DaVinci Resolve</span>
+          <span class="skill-pill">Edição YouTube (16:9)</span>
+          <span class="skill-pill">Reels & Shorts (9:16)</span>
+          <span class="skill-pill">Design Gráfico</span>
+          <span class="skill-pill">Thumbnails</span>
+          <span class="skill-pill">Identidade Visual</span>
+          <span class="skill-pill">Social Media</span>
+          <span class="skill-pill">Web Design</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Contato -->
+    <section id="contato" style="border-bottom: none;">
+      <div class="contact-box">
+        <span class="section-tag">Contato</span>
+        <h2>Vamos trabalhar juntos?</h2>
+        <p>Disponível para projetos avulsos, pacotes mensais de edição e design gráfico. Chame no canal que preferir:</p>
+        <div class="contact-links">
+          <!-- Troque pelos seus links reais -->
+          <a href="https://wa.me/19993293699" target="_blank" class="btn-primary">WhatsApp</a>
+          <a href="https://instagram.com/cutbydezy" target="_blank" class="btn-secondary">Instagram</a>
+          <a href="mailto:cutbydezy@gmail.com" class="btn-secondary">E-mail</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Cut by Dezy — Yasmin Marques • yasminmarques.dev</p>
+  </footer>
+
+  <!-- Lightbox para ver artes grandes -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Fechar">✕</button>
+    <img id="lightbox-img" src="" alt="Visualização ampliada" />
+  </div>
+
+  <script>
+    function filterVideos(type, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const yt = document.getElementById('block-yt');
+      const reels = document.getElementById('block-reels');
+
+      if (type === 'all') {
+        yt.classList.remove('hidden');
+        reels.classList.remove('hidden');
+      } else if (type === 'yt') {
+        yt.classList.remove('hidden');
+        reels.classList.add('hidden');
+      } else if (type === 'reels') {
+        yt.classList.add('hidden');
+        reels.classList.remove('hidden');
+      }
+    }
+
+    function openLightbox(src) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      lb.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
